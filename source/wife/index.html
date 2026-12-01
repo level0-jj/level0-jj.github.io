@@ -1,0 +1,171 @@
+---
+title: 我的老婆
+layout: page
+---
+
+<style>
+  /* 老婆画廊 - 加前缀防止污染主题 */
+  .waifulist-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  .waifulist-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: #ff6b81;
+  }
+  .waifulist-subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+  }
+  .waifulist-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem 2.5rem;
+  }
+  .waifu-card {
+    width: 160px;
+    text-align: center;
+    animation: waifuFloatIn 0.6s ease backwards;
+    transition: transform 0.3s ease;
+  }
+  .waifu-card:nth-child(1) { animation-delay: 0.05s; }
+  .waifu-card:nth-child(2) { animation-delay: 0.1s; }
+  .waifu-card:nth-child(3) { animation-delay: 0.15s; }
+  .waifu-card:nth-child(4) { animation-delay: 0.2s; }
+  .waifu-card:nth-child(5) { animation-delay: 0.25s; }
+  .waifu-card:nth-child(6) { animation-delay: 0.3s; }
+  .waifu-card:nth-child(7) { animation-delay: 0.35s; }
+  .waifu-card:nth-child(8) { animation-delay: 0.4s; }
+  .waifu-card:nth-child(9) { animation-delay: 0.45s; }
+  .waifu-card:hover {
+    transform: translateY(-8px);
+  }
+  .waifu-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 3px solid #fff;
+    transition: all 0.35s ease;
+    display: block;
+    margin: 0 auto;
+  }
+  .waifu-card:hover .waifu-avatar {
+    border-color: #ff8da1;
+    box-shadow: 0 12px 30px rgba(255,107,129,0.45);
+    transform: scale(1.06);
+  }
+  .waifu-name {
+    margin-top: 0.9rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 0.5px;
+  }
+  .waifu-desc {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+    min-height: 1.2em; /* 即使没描述也保留高度对齐 */
+  }
+  /* 入场动画 */
+  @keyframes waifuFloatIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* 暗色模式适配（如果需要跟随主题暗色，可添加 html.dark .xxx） */
+  @media (prefers-color-scheme: dark) {
+    .waifu-name { color: #f0e6d2; }
+    .waifu-desc { color: #aaa; }
+  }
+  /* 手机端 */
+  @media (max-width: 600px) {
+    .waifulist-grid { gap: 2rem 1.2rem; }
+    .waifu-card { width: 130px; }
+    .waifu-avatar { width: 110px; height: 110px; }
+    .waifu-name { font-size: 1rem; }
+  }
+</style>
+
+<div class="waifulist-wrap">
+  <h1 class="waifulist-title">💖 我的老婆列表</h1>
+  <p class="waifulist-subtitle">点击头像可直达萌娘百科 (๑•̀ㅂ•́)و✧</p>
+
+  <div class="waifulist-grid">
+
+    <!-- ⬇️ 从这里开始复制卡片 ⬇️ -->
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/初音未来" target="_blank">
+        <img src="/images/miku1.jpg" class="waifu-avatar" alt="初音未来" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">初音未来</div>
+      <div class="waifu-desc">世界第一的公主殿下</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/晓山瑞希" target="_blank">
+        <img src="/images/mzk1.jpg" class="waifu-avatar" alt="晓山瑞希" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">晓山瑞希</div>
+      <div class="waifu-desc">永远可爱的化妆担当</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/猫猫(药师少女的独语)#" target="_blank">
+        <img src="/images/maomao1.jpg" class="waifu-avatar" alt="猫猫" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">猫猫</div>
+      <div class="waifu-desc">药师少女，冷静聪慧</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/古见硝子" target="_blank">
+        <img src="/images/gujian1.jpg" class="waifu-avatar" alt="古见硝子" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">古见硝子</div>
+      <div class="waifu-desc">交流障碍的完美少女</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/喜多川海梦" target="_blank">
+        <img src="/images/xiduo.jpg" class="waifu-avatar" alt="喜多川海梦" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">喜多川海梦</div>
+      <div class="waifu-desc">超开朗的 cos 达人</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/若叶睦" target="_blank">
+        <img src="/images/mu.png" class="waifu-avatar" alt="若叶睦" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">若叶睦</div>
+      <div class="waifu-desc">温柔系的音乐少女</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/千早爱音" target="_blank">
+        <img src="/images/aiyin.png" class="waifu-avatar" alt="千早爱音" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">千早爱音</div>
+      <div class="waifu-desc">闪闪发亮的前辈</div>
+    </div>
+
+    <div class="waifu-card">
+      <a href="https://zh.moegirl.org.cn/Panty" target="_blank">
+        <img src="/images/panty.jpg" class="waifu-avatar" alt="Panty" loading="lazy" decoding="async">
+      </a>
+      <div class="waifu-name">Panty</div>
+      <div class="waifu-desc">天使与恶魔的结合</div>
+    </div>
+
+  </div>
+</div>

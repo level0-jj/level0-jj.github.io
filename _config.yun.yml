@@ -1,0 +1,350 @@
+mode: auto
+
+# 字体：标题与正文统一使用思源宋体，营造书籍式阅读体验。
+# 自定义覆盖样式位于 source/css/custom-fonts.css。
+font:
+  cdn:
+    enable: true
+    lib:
+      - https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap
+  serif:
+    family: "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif"
+    weight: 600
+  sans_serif:
+    family: "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif"
+    weight: 400
+  monospace:
+    family: "'Source Code Pro', Consolas, Monaco, 'Microsoft YaHei', monospace"
+
+head:
+  css:
+    - /css/custom-fonts.css
+  js:
+    defer:
+      - /js/page-transition.js
+      - /js/pretty-wordcloud.js
+      - /js/giscus-theme-sync.js
+
+avatar:
+  url: /images/avatar.jpg
+  status:
+    enable: true
+    emoji: 🌑
+    message: Looking for dawn.
+
+# 💡 修复：将 background 改为 bg_image（主题期望的字段名）
+bg_image:
+  enable: true
+  url: /images/bg4.jpg
+  dark: /images/bg2.jpg    # 暗色模式使用同一背景（避免使用默认的 galaxy 背景）
+  repeat: no-repeat
+  size: cover
+  opacity: 1
+  position: center center
+
+
+fireworks:
+  enable: true
+  colors:
+    - '102, 167, 221'
+    - '62, 131, 225'
+    - '33, 78, 194'
+
+# 💡 修复：添加 cursor 必需的 URL 参数，避免无效 cursor 导致点击事件被屏蔽
+cursor:
+  enable: false    # 先禁用自定义光标，避免与烟花点击事件冲突
+
+# --- 核心功能开关 ---
+pjax: true          # 开启 PJAX，页面切换时避免重复加载公共资源
+
+# 为文章正文图片添加原生 loading="lazy"，图片进入视口附近时再加载。
+lazyload:
+  enable: true
+
+# Wordcloud on tags page
+wordcloud:
+  enable: true
+  height: 350
+
+# 锁定 Anime.js 3.x。Yun 1.10.11 的烟花脚本使用 v3 API，不能使用 latest(v4)。
+vendors:
+  anime: animejs@3.2.2/lib/anime.min.js
+
+#pace: true          # 开启Pace进度条
+#fireworks: true     # 开启点击烟花
+# ... 其他配置 ...
+
+banner:
+  enable: true
+  title: J的小破站
+  border: true
+  cloud:
+    enable: true
+    color: white
+  go_down:
+    enable: true
+    icon: ri:arrow-down-s-line
+
+reward:
+  enable: false
+  comment: 我很可爱，请给我钱
+  methods:
+    - name: 支付宝
+      path: https://cdn.yunyoujun.cn/img/donate/alipay-qrcode.jpg
+      color: '#00A3EE'
+      icon: ri:alipay-line
+    - name: QQ 支付
+      path: https://cdn.yunyoujun.cn/img/donate/qqpay-qrcode.png
+      color: '#12B7F5'
+      icon: ri:qq-line
+    - name: 微信支付
+      path: https://cdn.yunyoujun.cn/img/donate/wechatpay-qrcode.jpg
+      color: '#2DC100'
+      icon: ri:wechat-pay-line
+
+comment:
+  candidates: []
+  tips:
+    - 如果您有任何关于博客内容的相关讨论，欢迎前往 <a href="https://github.com/level0-jj/level0-jj.github.io/discussions" target="_blank">GitHub Discussions</a> 与我交流。
+busuanzi:
+  enable: true        # 开启不蒜子
+  site_uv: true       # 显示本站访客数 (Unique Visitors)
+  site_pv: true       # 显示本站总浏览量 (Page Views)
+  page_pv: false      # 单页浏览量，一般不需要
+
+waline:
+  enable: false
+  serverURL: https://waline.yunyoujun.cn
+  visitor: true
+  comment: true
+  emoji:
+    - https://fastly.jsdelivr.net/gh/walinejs/emojis@latest/bilibili/
+    - https://fastly.jsdelivr.net/gh/walinejs/emojis@latest/weibo/
+    - https://fastly.jsdelivr.net/gh/walinejs/emojis@latest/qq/
+  locale:
+    placeholder: 填写邮箱，可以收到回复通知哦～
+  requiredMeta: [nick]
+
+github_issues:
+  enable: false
+
+github_discussions:
+  enable: false
+
+disqusjs:
+  enable: false
+  shortname: yunyoujun
+  apikey: ouoGQCaamOKdJgyZU5DKcpFnRIg3SNzvk0nwygPtlcTRJuE68c8igvrZGW4wAJoN
+
+# https://github.com/laymonage/giscus
+giscus:
+  enable: true
+  repo: "level0-jj/level0-jj.github.io"
+  repo-id: "R_kgDOQlV84g"
+  category: "Announcements"
+  category-id: "DIC_kwDOQlV84s4C893H"
+  mapping: "pathname"
+  strict: 0
+  reactions-enabled: 1
+  emit-metadata: 0
+  input-position: "bottom"
+  theme: "preferred_color_scheme"
+  lang: "zh-CN"
+  lazy-load: true
+
+codeblock:
+  copy_btn: true
+
+footer:
+  live_time:
+    enable: true
+    prefix: 本博客已萌萌哒地运行
+    suffix: (●'◡'●)
+    start_time: '2025-12-10T00:00:00'
+  since: 2025
+  icon:
+    url: 
+    title: 赞助者
+  beian:
+    enable: false
+    icp: 
+  support:
+    enable: false
+    title: 又拍云
+    link: https://www.upyun.com
+    logo: https://cdn.yunyoujun.cn/img/logo/upyun-logo.png
+    prefix: 本网站由
+    suffix: 提供 CDN 加速
+  custom_text:
+
+engine_search:
+  enable: false
+
+# If you want to use it, you need config algolia appID in _config.yml!!!
+# https://github.com/oncletom/hexo-algolia
+algolia_search:
+  enable: false
+  # ...
+
+google_analytics:
+  enable: false
+  id: G-1LL0D86CY9
+
+google_adsense:
+  enable: false
+  client: ca-pub-2245427233262012
+
+post_edit:
+  enable: false
+  url: https://github.com/YunYouJun/yunyoujun.github.io/tree/hexo/source/
+
+albums:
+  enable: false
+
+girls:
+  enable: true
+
+tags:
+  动画: crimson
+  漫画: orange
+  Parcel: '#21374b'
+  学习: saddlebrown
+  MAD: crimson
+  教程: royalblue
+  笔记: dimgray
+  分享: '#0078e7'
+  随笔: mediumpurple
+  Blender: '#d04d2d'
+  Linux: '#2577b1'
+
+
+categories:
+  学习喵: '#FB7299'
+
+pages:
+  - name: 留言板
+    url: /about/#comment
+    icon: ri:clipboard-line
+  - name: 友情链接
+    url: /links/
+    icon: ri:links-line
+  - name: 我的老婆
+    url: /wife/
+    icon: ri:heart-pulse-line
+  - name: 妙妙小工具
+    url: /tools/
+    icon: ri:signpost-line 
+
+menu:
+  custom:
+    留言板:
+      path: /about/#comment
+      icon: ri:clipboard-line
+    友情链接:
+      path: /links/
+      icon: ri:links-line
+    我的老婆:
+      path: /wife/
+      icon: ri:heart-pulse-line
+    妙妙小工具:
+      path: /tools/
+      icon: ri:signpost-line 
+
+# cursor:
+#   enable: true
+#   default: https://cdn.yunyoujun.cn/css/md-cursors/pointer.cur
+#   pointer: https://cdn.yunyoujun.cn/css/md-cursors/link.cur
+#   text: https://cdn.yunyoujun.cn/css/md-cursors/text.cur
+
+baidu_push: false
+
+google_tagmanager:
+  enable: false
+  id: GTM-M9KWR9L
+
+wordcount:
+  enable: true
+
+# 使用 Yun 主题原生 KaTeX 渲染数学公式。
+# 仅在含公式的文章 Front-matter 中设置 katex: true，避免所有页面加载数学资源。
+katex:
+  copy_tex: true
+  global: false
+  options:
+    throwOnError: false
+    strict: false
+
+say:
+  api: https://el-bot-api.vercel.app/api/words/young
+  hitokoto:
+    enable: false
+
+
+social:
+  - name: RSS
+    link: /rss2.xml
+    icon: ri:rss-line
+    color: '#FFA500'
+  - name: GitHub
+    link: https://github.com/level0-jj
+    icon: ri:github-line
+    color: '#6e5494'
+  - name: 哔哩哔哩
+    link: https://space.bilibili.com/600259872   # ← 改为 4 个空格
+    icon: ri:bilibili-line                       # ← 改为 4 个空格
+    color: '#FF8EB3'                             # ← 改为 4 个空格
+  - name: E-Mail
+    link: mailto:2481937283@qq.com
+    icon: ri:mail-line
+    color: '#8E71C1'
+# 注释行不影响，但建议保持对齐
+
+inject:
+  head:
+    - '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.css">'
+    - '<script src="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.min.js"></script>'
+    - |
+      <style>
+        /* ===== 底部半透明美化（万无一失版） ===== */
+        footer,
+        .footer,
+        #footer,
+        [class*="footer"] {
+          opacity: 0.68 !important;
+          transition: opacity 0.35s ease !important;
+        }
+        footer:hover,
+        .footer:hover,
+        #footer:hover,
+        [class*="footer"]:hover {
+          opacity: 1 !important;
+        }
+
+        /* 给底部第一个子容器加顶部分割线 */
+        footer > div:first-child,
+        .footer > div:first-child,
+        #footer > div:first-child {
+          border-top: 1px solid rgba(128, 128, 128, 0.12) !important;
+          padding-top: 1.4rem !important;
+          margin-top: 2.4rem !important;
+        }
+
+        /* 暗色模式适配 */
+        html.dark footer,
+        html.dark .footer,
+        html.dark #footer {
+          color: rgba(255, 255, 255, 0.62) !important;
+        }
+        html.dark footer:hover,
+        html.dark .footer:hover,
+        html.dark #footer:hover {
+          color: rgba(255, 255, 255, 0.92) !important;
+        }
+        html.dark footer > div:first-child,
+        html.dark .footer > div:first-child,
+        html.dark #footer > div:first-child {
+          border-top-color: rgba(255, 255, 255, 0.1) !important;
+        }
+      </style>
+  bottom:
+    - '<script>document.addEventListener("pjax:send", function() { NProgress.start(); }); document.addEventListener("pjax:complete", function() { NProgress.done(); }); document.addEventListener("pjax:error", function() { NProgress.done(); });</script>'

@@ -1,0 +1,402 @@
+---
+title: tools
+date: 2026-06-02 21:51:32
+layout: page
+---
+<style>
+  /* ===== 变量 & 基础 ===== */
+  :root {
+    --bg: #fdf6e3;
+    --card-bg: #ffffff;
+    --text: #2d3436;
+    --text-light: #636e72;
+    --tag-bg: #f0ebe3;
+    --tag-text: #8b7e74;
+    --primary: #e0a96d;
+    --primary-soft: #fceade;
+    --shadow: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-hover: 0 12px 30px rgba(0,0,0,0.12);
+    --radius: 18px;
+    --transition: 0.2s ease;
+  }
+  body.dark {
+    --bg: #1a1c20;
+    --card-bg: #2a2d33;
+    --text: #e0e0e0;
+    --text-light: #a0a0a0;
+    --tag-bg: #3a3d44;
+    --tag-text: #b0b0b0;
+    --primary: #ffb86c;
+    --primary-soft: #3f3630;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+    --shadow-hover: 0 12px 30px rgba(0,0,0,0.5);
+  }
+
+  /* 仅对工具页面范围使用这些样式，避免污染全局 */
+  .tools-page-wrapper {
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .tools-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .tools-page-title {
+    font-size: 2.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tools-page-subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+  }
+  .tools-theme-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--tag-bg);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: var(--shadow);
+  }
+  .tools-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1.8rem;
+  }
+  .tools-filter-btn {
+    background: var(--card-bg);
+    border: 1px solid transparent;
+    padding: 0.45rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: var(--transition);
+  }
+  .tools-filter-btn.active,
+  .tools-filter-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .tools-search-input {
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    border: 1px solid var(--tag-bg);
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+    width: 200px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: var(--transition);
+  }
+  .tools-search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .tools-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.8rem;
+  }
+  .tools-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.4rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+  }
+  .tools-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .tools-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f9ca7f, #f7a1a1, #a1c4fd);
+    border-radius: var(--radius) var(--radius) 0 0;
+    opacity: 0.6;
+  }
+  .tools-card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+  }
+  .tools-card-title {
+    font-size: 1.25rem;
+    font-weight: 650;
+    margin-bottom: 0.3rem;
+  }
+  .tools-card-desc {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+  .tools-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .tools-tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+  }
+  .tools-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.4rem 0;
+    border-top: 1px dashed var(--tag-bg);
+    margin-top: auto;
+    transition: gap 0.2s;
+  }
+  .tools-card-link:hover { gap: 0.5rem; }
+  .tools-no-result {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-light);
+    padding: 3rem;
+    font-size: 1.1rem;
+  }
+  @media (max-width: 640px) {
+    .tools-page-wrapper { padding: 1.2rem; }
+    .tools-page-title { font-size: 1.8rem; }
+    .tools-filter-bar { flex-direction: column; align-items: flex-start; }
+    .tools-search-input { width: 100%; margin-left: 0; }
+  }
+</style>
+
+<div class="tools-page-wrapper">
+  <div class="tools-page-header">
+    <div>
+      <div class="tools-page-title">✨ 妙妙小工具</div>
+      <div class="tools-page-subtitle">一些我私藏的实用网站与有趣页面</div>
+    </div>
+    <button class="tools-theme-toggle" id="toolsThemeToggle">🌓 切换暗色</button>
+  </div>
+
+  <div class="tools-filter-bar">
+    <button class="tools-filter-btn active" data-filter="all">全部</button>
+    <button class="tools-filter-btn" data-filter="效率">⚡ 效率</button>
+    <button class="tools-filter-btn" data-filter="设计">🎨 设计</button>
+    <button class="tools-filter-btn" data-filter="开发">💻 开发</button>
+    <button class="tools-filter-btn" data-filter="有趣">🌈 有趣</button>
+    <button class="tools-filter-btn" data-filter="beike">🐚 贝壳必备</button>
+    <input type="text" class="tools-search-input" id="toolsSearchInput" placeholder="🔍 搜索工具...">
+  </div>
+
+  <div class="tools-card-grid" id="toolsCardGrid">
+    <!-- 贝壳必备 1：Study with miku -->
+    <div class="tools-card" data-category="效率" data-keywords="miku 番茄钟 自习">
+      <span class="tools-card-icon">⏱️</span>
+      <div class="tools-card-title">Study with miku</div>
+      <div class="tools-card-desc">可以和miku一起学习~有着轻松的音乐还有聊天室哦~。</div>
+      <div class="tools-card-tags">
+        <span class="tools-tag">效率</span>
+      </div>
+      <a href="https://study.mikumod.com/" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <div class="tools-card" data-category="设计" data-keywords="颜色 配色 渐变 调色板">
+      <span class="tools-card-icon">🎨</span>
+      <div class="tools-card-title">Coolors.co</div>
+      <div class="tools-card-desc">快速生成漂亮的配色方案，按下空格键即可切换调色板。</div>
+      <div class="tools-card-tags"><span class="tools-tag">设计</span></div>
+      <a href="https://coolors.co" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <div class="tools-card" data-category="开发" data-keywords="git">
+      <span class="tools-card-icon">💻</span>
+      <div class="tools-card-title">git 可视化</div>
+      <div class="tools-card-desc">有意思的git学习小网站</div>
+      <div class="tools-card-tags">
+        <span class="tools-tag">开发</span>
+        <span class="tools-tag">效率</span>
+      </div>
+      <a href="https://learngitbranching.js.org/" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <div class="tools-card" data-category="有趣" data-keywords="白噪音 雨声 专注">
+      <span class="tools-card-icon">🌧️</span>
+      <div class="tools-card-title">Rainy Mood</div>
+      <div class="tools-card-desc">沉浸式雨声白噪音，帮你专注工作或放松入睡。</div>
+      <div class="tools-card-tags"><span class="tools-tag">有趣</span></div>
+      <a href="https://rainymood.com" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <!-- 贝壳必备 2：随机抽卡 -->
+    <div class="tools-card" data-category="有趣" data-keywords="抽卡">
+      <span class="tools-card-icon">🎰</span>
+      <div class="tools-card-title">随机抽卡</div>
+      <div class="tools-card-desc">喜欢抽卡的有福了（？</div>
+      <div class="tools-card-tags">
+        <span class="tools-tag">有趣</span>
+      </div>
+      <a href="https://wikigacha.com/" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <div class="tools-card" data-category="有趣" data-keywords="随机 解密">
+      <span class="tools-card-icon">🧩</span>
+      <div class="tools-card-title">随机解密小网站</div>
+      <div class="tools-card-desc">会跳转到随机解密小网站~</div>
+      <div class="tools-card-tags"><span class="tools-tag">有趣</span></div>
+      <a href="https://theuselessweb.com/" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <!-- 贝壳必备 3：正则表达式puzzle -->
+    <div class="tools-card" data-category="有趣" data-keywords="解密">
+      <span class="tools-card-icon">🅰️</span>
+      <div class="tools-card-title">正则表达式puzzle</div>
+      <div class="tools-card-desc">简单的放松小puzzle</div>
+      <div class="tools-card-tags">
+        <span class="tools-tag">有趣</span>
+      </div>
+      <a href="https://regexle.com/" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <div class="tools-card" data-category="贝壳必备" data-keywords="刷题 军理" data-beike="1">
+      <span class="tools-card-icon">🖊️</span>
+      <div class="tools-card-title">军理刷题</div>
+      <div class="tools-card-desc">军理选择题刷题，贝壳的噩梦……</div>
+      <div class="tools-card-tags">
+        <span class="tools-tag">效率</span>
+      </div>
+      <a href="https://level0-jj.github.io/USTB-junli/" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+    <div class="tools-card" data-category="贝壳必备" data-keywords="刷题 锐格 程设" data-beike="1">
+      <span class="tools-card-icon">🖊️</span>
+      <div class="tools-card-title">锐格刷题</div>
+      <div class="tools-card-desc">nike学长的程设锐格刷题脚本~</div>
+      <div class="tools-card-tags">
+        <span class="tools-tag">效率</span>
+      </div>
+      <a href="https://github.com/TingnikuaiyuKeqing1120/USTB-RG-Slover" target="_blank" class="tools-card-link">前往探索 →</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    // 防止在 PJAX 多次加载时重复初始化
+    if (window.__toolsPageInit) return;
+    window.__toolsPageInit = true;
+
+    function initToolsPage() {
+      const toggle = document.getElementById('toolsThemeToggle');
+      const body = document.body;
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') body.classList.add('dark');
+
+      toggle && toggle.addEventListener('click', function() {
+        body.classList.toggle('dark');
+        localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      const filterBtns = document.querySelectorAll('.tools-filter-btn');
+      const searchInput = document.getElementById('toolsSearchInput');
+      const cards = document.querySelectorAll('.tools-card');
+      const grid = document.getElementById('toolsCardGrid');
+      let activeFilter = 'all';
+
+      function filterCards() {
+        const term = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        let count = 0;
+        cards.forEach(card => {
+          const cat = card.dataset.category || '';
+          const keywords = (card.dataset.keywords || '') + ' ' +
+                           (card.querySelector('.tools-card-title')?.textContent || '') + ' ' +
+                           (card.querySelector('.tools-card-desc')?.textContent || '');
+          
+          // 贝壳必备筛选逻辑
+          let matchFilter = false;
+          if (activeFilter === 'beike') {
+            matchFilter = (card.dataset.beike === '1');
+          } else {
+            matchFilter = (activeFilter === 'all' || cat === activeFilter);
+          }
+          
+          const matchSearch = term === '' || keywords.toLowerCase().includes(term);
+          card.style.display = (matchFilter && matchSearch) ? '' : 'none';
+          if (matchFilter && matchSearch) count++;
+        });
+        
+        let noEl = document.querySelector('.tools-no-result');
+        if (count === 0) {
+          if (!noEl) {
+            noEl = document.createElement('div');
+            noEl.className = 'tools-no-result';
+            noEl.textContent = '🌿 没有找到匹配的小工具，试试其他关键词吧～';
+            grid && grid.appendChild(noEl);
+          }
+        } else {
+          if (noEl) noEl.remove();
+        }
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          activeFilter = this.dataset.filter;
+          filterCards();
+        });
+      });
+
+      searchInput && searchInput.addEventListener('input', filterCards);
+    }
+
+    // 直接访问（非 PJAX）
+    document.addEventListener('DOMContentLoaded', function() {
+      if (document.querySelector('.tools-page-wrapper')) {
+        initToolsPage();
+      }
+    });
+
+    // 通过 PJAX 加载（如果您使用的主题支持）
+    document.addEventListener('pjax:complete', function() {
+      if (document.querySelector('.tools-page-wrapper')) {
+        if (!window.__toolsPageInit) {
+          window.__toolsPageInit = true;
+          initToolsPage();
+        }
+      }
+    });
+  })();
+</script>
