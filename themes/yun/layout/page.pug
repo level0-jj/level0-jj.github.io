@@ -7,53 +7,31 @@ block content
       .page-subtitle=_p('counter.tag_cloud', site.tags.length)
 
       //- Tag list: inline-block, multiple per line, with icon
+      - var sortedTags = site.tags.toArray().sort((a, b) => b.length - a.length || a.name.localeCompare(b.name, 'zh-CN'))
       .tag-list
-        each tag in site.tags.toArray()
-          - var tagColor = theme.tags[tag.name] || theme.colors.tag_start_color || theme.colors.primary
-          a.tag-list-item(href=url_for(tag.path), style="color: " + tagColor)
+        each tag, tagIndex in sortedTags
+          - var customColor = theme.tags && theme.tags[tag.name]
+          - var colorIndex = tagIndex % 8
+          a.tag-list-item(
+            href=url_for(tag.path),
+            class=`tag-tone-${colorIndex}`,
+            style=customColor ? `--tag-color: ${customColor}` : null,
+            data-tag-name=tag.name,
+            data-tag-count=tag.length,
+            data-tone=colorIndex
+          )
             span.icon.iconify(data-icon="ri:price-tag-3-line")
             span.tag-list-name= tag.name
             span.tag-list-count= tag.length
 
       //- Wordcloud (if enabled)
       if theme.wordcloud.enable
-        .wordcloud
-          canvas#wordcloud-canvas
-          #wordbox(hidden)
-        script(src=theme.vendors.wordcloud)
-        script.
-          function initWordCloud() {
-            const wordcloud_canvas = document.getElementById('wordcloud-canvas')
-            wordcloud_canvas.width = document.querySelector('#page').clientWidth - 16
-            wordcloud_canvas.height = !{theme.wordcloud.height}
-            let wordcloud_config = !{JSON.stringify(wordcloud_config(null))}
-            wordcloud_config.color = function (tag, weight) {
-              // Blue-only gradient: lightness 60% (light) → 25% (dark) based on weight
-              var lightness = Math.round(60 - (weight * 35));
-              return 'hsl(210, 80%, ' + lightness + '%)';
-            }
-            wordcloud_config.hover = function(item, dimension){
-              if (!dimension) {
-                wordbox.hidden = true
-                return;
-              }
-              wordbox.hidden = false
-              wordbox.setAttribute("style", `left:${dimension.x}px;top:${dimension.y}px;width:${dimension.w}px;height:${dimension.h}px;`)
-            }
-            wordcloud_config.click = function(tag){ window.location.href=tag[2] }
-            WordCloud(wordcloud_canvas, wordcloud_config);
-          }
-
-          function loadWordcloud() {
-            const script = document.createElement('script')
-            script.src = "#{theme.vendors.wordcloud}"
-            document.body.appendChild(script)
-            script.onload = () => {
-              initWordCloud()
-            }
-          }
-          
-          loadWordcloud();
+        .wordcloud(data-wordcloud-height=theme.wordcloud.height)
+          .wordcloud-header
+            span.wordcloud-badge TAG CLOUD
+            span.wordcloud-hint 悬停高亮 · 点击直达
+          .wordcloud-stage(role="region", aria-label="标签云图")
+          .wordcloud-tooltip(aria-hidden="true")
 
     else if page.type === 'categories'
       +page_header(page.title, theme.icons.category)

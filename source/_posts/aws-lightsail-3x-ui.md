@@ -2,7 +2,9 @@
 title: 从零搭建梯子：AWS Lightsail + 3X-UI (VLESS + REALITY)
 date: 2026-12-01 19:46:06
 tags: [vps, 网络]
-categories: [网络, 折腾]
+categories:
+  - [网络]
+  - [折腾]
 ---
 
 ## 前言

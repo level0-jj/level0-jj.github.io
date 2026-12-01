@@ -1,8 +1,10 @@
 ---
 title: DLinear复现实验
 date: 2026-05-28 22:43:36
-tags: [python,时序预测]
-categories: [编程,时序预测]
+tags: [python, 时序预测]
+categories:
+  - [编程]
+  - [时序预测]
 ---
 
 ## 前言
