@@ -1,8 +1,8 @@
 ---
 title: 做leetcode160.相交链表有感
 date: 2026-09-07 20:35:16
-tags: [leetcode,cpp]
-categories: [编程]
+tags: [leetcode, cpp, 算法, 链表, 双指针]
+categories: [算法与编程]
 ---
 
 ## 缘由

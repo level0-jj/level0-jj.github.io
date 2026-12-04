@@ -1,8 +1,8 @@
 ---
 title: 手写数字识别（LeNet-5）
 date: 2025-12-20 21:17:07
-tags: [python]
-categories:  [编程]
+tags: [python, 深度学习, PyTorch, CNN, LeNet-5, MNIST]
+categories: [人工智能]
 
 ---
 ## 前言

@@ -1,8 +1,8 @@
 ---
 title: 终端typing_game
 date: 2026-05-12 12:05:36
-tags: [cpp,小游戏]
-categories: [编程]
+tags: [cpp, 小游戏, 终端]
+categories: [算法与编程]
 ---
 
 ## 游戏简介

@@ -1,8 +1,8 @@
 ---
 title: 基于 C 语言的图像旋转算法解析
 date: 2026-05-24 16:49:30
-tags: [c]
-categories: [编程]
+tags: [c, 图像处理, 算法, 双线性插值]
+categories: [图形与图像]
 ---
 
 ## 概述

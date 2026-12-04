@@ -1,8 +1,8 @@
 ---
 title: 基于BFS实现迷宫求解
 date: 2026-05-21 21:21:50
-tags: [c,BFS]
-categories: [编程]
+tags: [c, 算法, BFS, 迷宫求解]
+categories: [算法与编程]
 ---
 
 ## 前言

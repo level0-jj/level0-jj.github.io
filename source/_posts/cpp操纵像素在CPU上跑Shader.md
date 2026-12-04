@@ -1,8 +1,8 @@
 ---
 title: cpp操纵像素在CPU上跑Shader
 date: 2026-05-12 22:15:41
-tags: [cpp]
-categories: [编程]
+tags: [cpp, 图形学, Shader, 图像处理]
+categories: [图形与图像]
 ---
 
 ## 前言

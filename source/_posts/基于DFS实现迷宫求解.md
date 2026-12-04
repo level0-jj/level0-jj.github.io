@@ -1,8 +1,8 @@
 ---
 title: 基于DFS实现迷宫求解
 date: 2026-05-17 10:37:38
-tags: [c,DFS,BFS]
-categories: [编程]
+tags: [c, 算法, DFS, 迷宫求解]
+categories: [算法与编程]
 ---
 
 ## 要求
