@@ -66,10 +66,12 @@ aside.sidebar
           a.links-item.hty-icon-button(href=url_for(link.url), title=link.name, style='color:' + link.color)
             +icon(link.icon)
 
-    if theme.mode === 'auto' || theme.mode === "time"
-      br
-      a#toggle-mode-btn.links-item.hty-icon-button(href='javascript:;' title="Mode" style='color: #f1cb64')
-        +icon('ri:contrast-2-line')
+    .sidebar-actions
+      a#blog-search-btn.links-item.hty-icon-button(href='javascript:;' title="站内搜索 (Ctrl + K)" aria-label="站内搜索" style='color: #5b7cfa')
+        +icon('ri:search-line')
+      if theme.mode === 'auto' || theme.mode === "time"
+        a#toggle-mode-btn.links-item.hty-icon-button(href='javascript:;' title="切换浅色 / 暗色模式" aria-label="切换浅色或暗色模式" style='color: #e6a945')
+          +icon('ri:contrast-2-line')
 
   if display_toc
     #post-toc-wrap.sidebar-panel(class=toc_content.length > 1 ? 'sidebar-panel-active' : '')

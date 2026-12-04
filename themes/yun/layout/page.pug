@@ -27,16 +27,66 @@ block content
       //- Wordcloud (if enabled)
       if theme.wordcloud.enable
         .wordcloud(data-wordcloud-height=theme.wordcloud.height)
-          .wordcloud-header
-            span.wordcloud-badge TAG CLOUD
-            span.wordcloud-hint 悬停高亮 · 点击直达
-          .wordcloud-stage(role="region", aria-label="标签云图")
+          .wordcloud-stage(role="region", aria-label="交互式标签云")
+            canvas.wordcloud-canvas(aria-hidden="true")
+          .wordcloud-footer
+            span.wordcloud-caption 悬停感知关联 · 拖拽轻拨 · 点击阅读
           .wordcloud-tooltip(aria-hidden="true")
 
     else if page.type === 'categories'
       +page_header(page.title, theme.icons.category)
       .page-subtitle=_p('counter.categories', site.categories.length)
       .category-lists!= list_categories()
+
+    else if page.type === 'moments'
+      - var momentsList = Array.isArray(site.data.moments) ? site.data.moments : []
+      - var momentTags = []
+      - momentsList.forEach(function(item) { if (item && item.tag && momentTags.indexOf(item.tag) === -1) momentTags.push(item.tag); })
+      +page_header(page.title, 'ri:quill-pen-line')
+      .page-subtitle= `共 ${momentsList.length} 条随记`
+      .moments-wrap
+        if momentTags.length > 1
+          .moments-filter(role="tablist", aria-label="随记分类筛选")
+            button.moments-filter-btn.is-active(type="button", data-moment-filter="all") 全部
+            each mTag in momentTags
+              button.moments-filter-btn(type="button", data-moment-filter=mTag)= mTag
+            span.moments-filter-ink(aria-hidden="true")
+        .moments-stream
+          each item in momentsList
+            - var dateParts = String(item.date || '').trim().split(/\s+/)
+            - var dayPart = (dateParts[0] || '').replace(/-/g, '.')
+            - var timePart = dateParts[1] || ''
+            article.moment-entry(data-moment-tag=item.tag || '日常')
+              aside.moment-aside
+                time.moment-day= dayPart
+                if timePart
+                  span.moment-time= timePart
+                if item.tag
+                  span.moment-cat= item.tag
+              .moment-main
+                if item.badge
+                  span.moment-note-badge= item.badge
+                if item.content
+                  p.moment-content= item.content
+                if item.music && item.music.title
+                  if item.music.url
+                    a.moment-track(href=item.music.url, target="_blank", rel="noopener noreferrer")
+                      span.moment-track-mark(aria-hidden="true") ♪
+                      span.moment-track-info
+                        strong.moment-track-title= item.music.title
+                        if item.music.artist
+                          span.moment-track-artist= item.music.artist
+                      span.moment-track-arrow(aria-hidden="true") ↗
+                  else
+                    .moment-track
+                      span.moment-track-mark(aria-hidden="true") ♪
+                      span.moment-track-info
+                        strong.moment-track-title= item.music.title
+                        if item.music.artist
+                          span.moment-track-artist= item.music.artist
+                if item.image
+                  .moment-media.markdown-body
+                    img.moment-image(src=url_for(item.image), alt=item.badge || item.tag || '随记配图', loading="lazy", decoding="async")
 
     else if page.type === 'albums'
       +page_header(page.title, theme.albums.icon)

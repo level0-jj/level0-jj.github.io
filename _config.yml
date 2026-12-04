@@ -112,7 +112,7 @@ deploy:
   branch: main
 
 live2d:
-  enable: true
+  enable: false
   scriptFrom: local
   model:
     use: live2d-widget-model-miku

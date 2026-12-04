@@ -149,7 +149,7 @@ int main()
 
 即可看见视频
 
-<video src="cpp操纵像素在CPU上跑Shader/output.mp4" controls width="100%"></video>
+<video src="output.mp4" controls playsinline preload="metadata" style="width: 100%; border-radius: 10px;"></video>
 
 ## 纯红色到任意“CPU Shader”
 

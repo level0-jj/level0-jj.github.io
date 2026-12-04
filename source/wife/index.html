@@ -1,171 +1,114 @@
 ---
-title: 我的老婆
+title: 心动角色馆
 layout: page
 ---
 
-<style>
-  /* 老婆画廊 - 加前缀防止污染主题 */
-  .waifulist-wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-  }
-  .waifulist-title {
-    text-align: center;
-    font-size: 2.2rem;
-    font-weight: bold;
-    margin-bottom: 0.3rem;
-    color: #ff6b81;
-  }
-  .waifulist-subtitle {
-    text-align: center;
-    color: #888;
-    font-size: 0.95rem;
-    margin-bottom: 2.5rem;
-  }
-  .waifulist-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem 2.5rem;
-  }
-  .waifu-card {
-    width: 160px;
-    text-align: center;
-    animation: waifuFloatIn 0.6s ease backwards;
-    transition: transform 0.3s ease;
-  }
-  .waifu-card:nth-child(1) { animation-delay: 0.05s; }
-  .waifu-card:nth-child(2) { animation-delay: 0.1s; }
-  .waifu-card:nth-child(3) { animation-delay: 0.15s; }
-  .waifu-card:nth-child(4) { animation-delay: 0.2s; }
-  .waifu-card:nth-child(5) { animation-delay: 0.25s; }
-  .waifu-card:nth-child(6) { animation-delay: 0.3s; }
-  .waifu-card:nth-child(7) { animation-delay: 0.35s; }
-  .waifu-card:nth-child(8) { animation-delay: 0.4s; }
-  .waifu-card:nth-child(9) { animation-delay: 0.45s; }
-  .waifu-card:hover {
-    transform: translateY(-8px);
-  }
-  .waifu-avatar {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    border: 3px solid #fff;
-    transition: all 0.35s ease;
-    display: block;
-    margin: 0 auto;
-  }
-  .waifu-card:hover .waifu-avatar {
-    border-color: #ff8da1;
-    box-shadow: 0 12px 30px rgba(255,107,129,0.45);
-    transform: scale(1.06);
-  }
-  .waifu-name {
-    margin-top: 0.9rem;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #333;
-    letter-spacing: 0.5px;
-  }
-  .waifu-desc {
-    font-size: 0.8rem;
-    color: #999;
-    margin-top: 0.2rem;
-    line-height: 1.4;
-    min-height: 1.2em; /* 即使没描述也保留高度对齐 */
-  }
-  /* 入场动画 */
-  @keyframes waifuFloatIn {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  /* 暗色模式适配（如果需要跟随主题暗色，可添加 html.dark .xxx） */
-  @media (prefers-color-scheme: dark) {
-    .waifu-name { color: #f0e6d2; }
-    .waifu-desc { color: #aaa; }
-  }
-  /* 手机端 */
-  @media (max-width: 600px) {
-    .waifulist-grid { gap: 2rem 1.2rem; }
-    .waifu-card { width: 130px; }
-    .waifu-avatar { width: 110px; height: 110px; }
-    .waifu-name { font-size: 1rem; }
-  }
-</style>
+<div class="polaroid-wall">
+  <p class="polaroid-intro">像摊在书桌一角的几张相纸，收着让我一眼心动、或者陪过不少夜晚的角色。轻点相片可前往萌娘百科。</p>
 
-<div class="waifulist-wrap">
-  <h1 class="waifulist-title">💖 我的老婆列表</h1>
-  <p class="waifulist-subtitle">点击头像可直达萌娘百科 (๑•̀ㅂ•́)و✧</p>
+  <div class="polaroid-grid">
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/初音未来" target="_blank" rel="noopener noreferrer" style="--tilt: -1.8deg; --pin: #39c5bb;">
+      <div class="polaroid-frame">
+        <img src="/images/miku1.jpg" class="polaroid-img" alt="初音未来" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">初音未来</strong>
+          <span class="polaroid-work">VOCALOID</span>
+        </div>
+        <p class="polaroid-desc">葱绿双马尾与永不熄灭的电子歌喉，陪着无数个深夜循环的世界第一公主殿下。</p>
+      </div>
+    </a>
 
-  <div class="waifulist-grid">
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/晓山瑞希" target="_blank" rel="noopener noreferrer" style="--tilt: 1.5deg; --pin: #d982b0;">
+      <div class="polaroid-frame">
+        <img src="/images/mzk1.jpg" class="polaroid-img" alt="晓山瑞希" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">晓山瑞希</strong>
+          <span class="polaroid-work">Project SEKAI</span>
+        </div>
+        <p class="polaroid-desc">钟爱一切可爱之物、也藏着细腻心事的 25 时剪辑担当，温柔与倔强都恰到好处。</p>
+      </div>
+    </a>
 
-    <!-- ⬇️ 从这里开始复制卡片 ⬇️ -->
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/初音未来" target="_blank">
-        <img src="/images/miku1.jpg" class="waifu-avatar" alt="初音未来" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">初音未来</div>
-      <div class="waifu-desc">世界第一的公主殿下</div>
-    </div>
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/猫猫(药师少女的独语)" target="_blank" rel="noopener noreferrer" style="--tilt: -1.1deg; --pin: #4e9a75;">
+      <div class="polaroid-frame">
+        <img src="/images/maomao1.jpg" class="polaroid-img" alt="猫猫" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">猫猫</strong>
+          <span class="polaroid-work">药师少女的独语</span>
+        </div>
+        <p class="polaroid-desc">对草药与毒物格外执着的冷面小药师，总在不动声色之间看穿深宫里的所有谜题。</p>
+      </div>
+    </a>
 
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/晓山瑞希" target="_blank">
-        <img src="/images/mzk1.jpg" class="waifu-avatar" alt="晓山瑞希" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">晓山瑞希</div>
-      <div class="waifu-desc">永远可爱的化妆担当</div>
-    </div>
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/古见硝子" target="_blank" rel="noopener noreferrer" style="--tilt: 1.9deg; --pin: #7a68a6;">
+      <div class="polaroid-frame">
+        <img src="/images/gujian1.jpg" class="polaroid-img" alt="古见硝子" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">古见硝子</strong>
+          <span class="polaroid-work">古见同学</span>
+        </div>
+        <p class="polaroid-desc">安静得像一幅水墨画，却也在鼓起勇气递出笔记本，认真朝着一百个朋友慢慢靠近。</p>
+      </div>
+    </a>
 
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/猫猫(药师少女的独语)#" target="_blank">
-        <img src="/images/maomao1.jpg" class="waifu-avatar" alt="猫猫" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">猫猫</div>
-      <div class="waifu-desc">药师少女，冷静聪慧</div>
-    </div>
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/喜多川海梦" target="_blank" rel="noopener noreferrer" style="--tilt: 1.3deg; --pin: #df7270;">
+      <div class="polaroid-frame">
+        <img src="/images/xiduo.jpg" class="polaroid-img" alt="喜多川海梦" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">喜多川海梦</strong>
+          <span class="polaroid-work">更衣人偶</span>
+        </div>
+        <p class="polaroid-desc">坦荡而热烈地拥抱自己喜欢的一切，像盛夏正午阳光一样明朗耀眼的宝藏女孩。</p>
+      </div>
+    </a>
 
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/古见硝子" target="_blank">
-        <img src="/images/gujian1.jpg" class="waifu-avatar" alt="古见硝子" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">古见硝子</div>
-      <div class="waifu-desc">交流障碍的完美少女</div>
-    </div>
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/若叶睦" target="_blank" rel="noopener noreferrer" style="--tilt: -1.6deg; --pin: #6e9468;">
+      <div class="polaroid-frame">
+        <img src="/images/mu.png" class="polaroid-img" alt="若叶睦" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">若叶睦</strong>
+          <span class="polaroid-work">BanG Dream!</span>
+        </div>
+        <p class="polaroid-desc">寡言少语却把笨拙而真挚的心意弹进七弦吉他里，静静守望在角落的小黄瓜少女。</p>
+      </div>
+    </a>
 
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/喜多川海梦" target="_blank">
-        <img src="/images/xiduo.jpg" class="waifu-avatar" alt="喜多川海梦" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">喜多川海梦</div>
-      <div class="waifu-desc">超开朗的 cos 达人</div>
-    </div>
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/千早爱音" target="_blank" rel="noopener noreferrer" style="--tilt: 1.4deg; --pin: #e27e9e;">
+      <div class="polaroid-frame">
+        <img src="/images/aiyin.png" class="polaroid-img" alt="千早爱音" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">千早爱音</strong>
+          <span class="polaroid-work">BanG Dream!</span>
+        </div>
+        <p class="polaroid-desc">有点爱面子也偶有退缩，却总在关键时刻拼命奔跑，努力让整支乐队都亮起来的气氛担当。</p>
+      </div>
+    </a>
 
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/若叶睦" target="_blank">
-        <img src="/images/mu.png" class="waifu-avatar" alt="若叶睦" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">若叶睦</div>
-      <div class="waifu-desc">温柔系的音乐少女</div>
-    </div>
-
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/千早爱音" target="_blank">
-        <img src="/images/aiyin.png" class="waifu-avatar" alt="千早爱音" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">千早爱音</div>
-      <div class="waifu-desc">闪闪发亮的前辈</div>
-    </div>
-
-    <div class="waifu-card">
-      <a href="https://zh.moegirl.org.cn/Panty" target="_blank">
-        <img src="/images/panty.jpg" class="waifu-avatar" alt="Panty" loading="lazy" decoding="async">
-      </a>
-      <div class="waifu-name">Panty</div>
-      <div class="waifu-desc">天使与恶魔的结合</div>
-    </div>
-
+    <a class="polaroid-card" href="https://zh.moegirl.org.cn/Panty" target="_blank" rel="noopener noreferrer" style="--tilt: -1.4deg; --pin: #d49435;">
+      <div class="polaroid-frame">
+        <img src="/images/panty.jpg" class="polaroid-img" alt="Panty" loading="lazy" decoding="async">
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-head">
+          <strong class="polaroid-name">Panty</strong>
+          <span class="polaroid-work">P&amp;S</span>
+        </div>
+        <p class="polaroid-desc">肆意张扬、毫不掩饰本色的堕落天使，荒诞又华丽的反差魅力让人很难移开视线。</p>
+      </div>
+    </a>
   </div>
 </div>

@@ -1,0 +1,34 @@
+# 碎碎念 / 随记数据源
+# 以后想发新的碎碎念，只需按下面格式在顶部追加一条即可：
+#
+# - date: 2026-12-05 21:00
+#   tag: 日常              # 建议分类：日常 / 音游 / 推歌 / 番剧 / 折腾
+#   badge: 可选小标签       # 可选，例如 "PJSK · Expert FC" 或 "在看第 8 集"
+#   content: 这里写内容，支持多行。
+#   image: /images/xxx.jpg # 可选配图（支持点击放大）
+#   music:                 # 可选推歌卡片
+#     title: 歌名
+#     artist: 歌手 / P主
+#     url: https://...     # 可选链接
+
+- date: 2026-12-04 19:50
+  tag: 日常
+  content: 把小站重新收拾了一遍，顺手把碎碎念也搭起来了。以后写不成一整篇文章的零散想法、打音游的小记录或者单曲循环的曲子，都可以随手记在这里。
+
+- date: 2026-12-03 22:40
+  tag: 推歌
+  badge: 深夜循环
+  content: 写代码写到一半的时候，耳机里总还是会切回术力口。前奏一响起来，整个晚上的氛围就安定下来了。
+  music:
+    title: ワールドイズマイン (World is Mine)
+    artist: ryo (supercell) feat. 初音ミク
+    url: https://www.bilibili.com/search?keyword=World+is+Mine+miku
+
+- date: 2026-12-02 21:15
+  tag: 音游
+  badge: Project SEKAI · 菜但快乐
+  content: 晚上开了两把 PJSK 和 Muse Dash，依旧是眼睛看懂了、手指各走各的节奏，不过打完几首喜欢的谱面还是很解压。
+
+- date: 2026-12-01 20:10
+  tag: 折腾
+  content: 亲手从零把海外节点和 3X-UI 搭通顺手写完了记录。果然踩坑的过程虽然折磨，但跑通那一刻还是挺有成就感的。

@@ -23,6 +23,7 @@ head:
     defer:
       - /js/page-transition.js
       - /js/pretty-wordcloud.js
+      - /js/blog-enhance.js
       - /js/giscus-theme-sync.js
 
 avatar:
@@ -222,33 +223,28 @@ categories:
   学习喵: '#FB7299'
 
 pages:
+  - name: 碎碎念
+    url: /moments/
+    icon: ri:quill-pen-line
+    color: '#2f7d86'
   - name: 留言板
     url: /about/#comment
     icon: ri:clipboard-line
+    color: '#5b7cfa'
   - name: 友情链接
     url: /links/
     icon: ri:links-line
+    color: '#7950f2'
   - name: 我的老婆
     url: /wife/
     icon: ri:heart-pulse-line
-  - name: 妙妙小工具
-    url: /tools/
-    icon: ri:signpost-line 
+    color: '#d6336c'
 
 menu:
   custom:
-    留言板:
-      path: /about/#comment
-      icon: ri:clipboard-line
-    友情链接:
-      path: /links/
-      icon: ri:links-line
-    我的老婆:
-      path: /wife/
-      icon: ri:heart-pulse-line
-    妙妙小工具:
-      path: /tools/
-      icon: ri:signpost-line 
+    title: 关于
+    path: /about/
+    icon: ri:user-smile-line
 
 # cursor:
 #   enable: true
@@ -303,48 +299,5 @@ inject:
   head:
     - '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.css">'
     - '<script src="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.min.js"></script>'
-    - |
-      <style>
-        /* ===== 底部半透明美化（万无一失版） ===== */
-        footer,
-        .footer,
-        #footer,
-        [class*="footer"] {
-          opacity: 0.68 !important;
-          transition: opacity 0.35s ease !important;
-        }
-        footer:hover,
-        .footer:hover,
-        #footer:hover,
-        [class*="footer"]:hover {
-          opacity: 1 !important;
-        }
-
-        /* 给底部第一个子容器加顶部分割线 */
-        footer > div:first-child,
-        .footer > div:first-child,
-        #footer > div:first-child {
-          border-top: 1px solid rgba(128, 128, 128, 0.12) !important;
-          padding-top: 1.4rem !important;
-          margin-top: 2.4rem !important;
-        }
-
-        /* 暗色模式适配 */
-        html.dark footer,
-        html.dark .footer,
-        html.dark #footer {
-          color: rgba(255, 255, 255, 0.62) !important;
-        }
-        html.dark footer:hover,
-        html.dark .footer:hover,
-        html.dark #footer:hover {
-          color: rgba(255, 255, 255, 0.92) !important;
-        }
-        html.dark footer > div:first-child,
-        html.dark .footer > div:first-child,
-        html.dark #footer > div:first-child {
-          border-top-color: rgba(255, 255, 255, 0.1) !important;
-        }
-      </style>
   bottom:
     - '<script>document.addEventListener("pjax:send", function() { NProgress.start(); }); document.addEventListener("pjax:complete", function() { NProgress.done(); }); document.addEventListener("pjax:error", function() { NProgress.done(); });</script>'
