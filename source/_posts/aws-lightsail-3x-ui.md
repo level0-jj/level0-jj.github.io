@@ -1,18 +1,24 @@
 ---
-title: 从零搭建梯子：AWS Lightsail + 3X-UI (VLESS + REALITY)
+title: 从零搭建个人加密通信测试环境：AWS Lightsail + 3X-UI (VLESS + REALITY)
 date: 2026-12-01 19:46:06
 tags: [vps, 网络, AWS, 3X-UI, VLESS]
 categories: [系统折腾]
 ---
 
+> **免责声明（Disclaimer）**
+>
+> 1. **仅限技术学习与实验研究**：本文仅用于记录个人在 Linux 服务器运维、TCP/TLS 传输协议原理、BBR 拥塞控制以及加密通信链路配置方面的学习过程与实验笔记，适用于访问海外开源代码仓库、学术文献检索及合法授权的远程开发调试等场景。
+> 2. **不提供任何服务与资源**：本文不提供、不出售、也不分发任何现成的网络节点、订阅链接、账号或代理工具；文中所有配置参数与示例 IP/域名均仅为技术演示格式。
+> 3. **合法合规使用原则**：请读者严格遵守所在国家及地区的法律法规，以及云服务商（如 AWS 等）的服务条款（ToS）。任何因未遵守当地法律法规或违规使用云资源而产生的后果与责任，均由操作者本人自行承担，与本文作者无关。
+> 4. **其他声明**：本文内容仅供参考，不构成任何生产环境部署建议；如涉及任何不当或侵权内容，请联系作者删除。
+
 ## 前言
 
-如果你需要一个**独立、IP 相对纯净、用来稳定使用 AI 工具（如 ChatGPT、Claude、Gemini）**的网络环境，自己租一台海外 VPS 搭建节点是最省心的方案之一。
+在日常开发与科研学习中，有时需要一个**独立、IP 相对纯净、用来稳定调试海外开发工具与 AI 接口（如 ChatGPT、Claude、Gemini 等官方 API/文档）**的云端测试环境。租用一台合规的海外云主机搭建个人专属的加密传输链路，是相对可控且省心的方案之一。
 
-（其实是本人想用gemini结果被**Google**一遍又一遍地阻碍，干脆建了一个自己的梯子）
-本教程可以说十分简陋，仅供参考，让agent帮你搭建，修改报错。
+（本文主要是个人折腾记录，写法比较精简，实际操作时遇到报错也可直接对照日志排查或让 AI 助手辅助定位。）
 
-本文记录了从零开始的完整搭建流程：选用 **[Amazon Lightsail](https://aws.amazon.com/lightsail/pricing/)** （新人有免费6月的试用，之后个人使用的话5$/月就够了）东京机房搭配开源面板 **[3X-UI](https://github.com/MHSanaei/3x-ui)**，采用目前主流的 **VLESS + TCP(RAW) + REALITY + Vision** 协议。整套方案**无需购买域名**，也无需手动配置复杂的网页反向代理。
+本文记录了从零开始的完整实验流程：选用 **[Amazon Lightsail](https://aws.amazon.com/lightsail/pricing/)**（新用户可享一定的免费试用额度抵扣，之后基础配置按需约 `$5/月`）东京机房搭配开源面板 **[3X-UI](https://github.com/MHSanaei/3x-ui)**，采用目前主流的 **VLESS + TCP(RAW) + REALITY + Vision** 传输方案。整套架构**无需购买域名**，也无需手动配置复杂的网页反向代理。
 
 ---
 
@@ -23,7 +29,7 @@ categories: [系统折腾]
 | **服务器地区** | 日本东京（Tokyo）                                             | 物理距离近、延迟低；大厂原生日本 IP 对主流 AI 服务支持友好；可以根据自己的ai plan选择                |
 | **VPS 服务商** | [Amazon Lightsail](https://aws.amazon.com/lightsail/pricing/) | 新账号可享 [AWS Free Tier](https://aws.amazon.com/free/) 免费赠金抵扣，按月计费、可随时删机重建换 IP |
 | **管理面板**   | [3X-UI](https://github.com/MHSanaei/3x-ui)                    | 开源可视化面板，支持中文、自动签发 IP 证书与一键生成客户端配置                                       |
-| **传输协议**   | VLESS + REALITY + Vision                                      | 无需域名即可实现 TLS 1.3 伪装，抗干扰能力强                                                          |
+| **传输协议**   | VLESS + REALITY + Vision                                      | 无需域名即可实现 TLS 1.3 特征对齐，链路稳定性较好                                                     |
 
 ---
 
@@ -55,7 +61,7 @@ categories: [系统折腾]
 
 | 用途         | Application | Protocol | 端口             | 说明                                              |
 | :----------- | :---------- | :------- | :--------------- | :------------------------------------------------ |
-| **节点连接** | HTTPS       | TCP      | `443`            | VLESS + REALITY 服务端口                          |
+| **服务入口** | HTTPS       | TCP      | `443`            | VLESS + REALITY 加密传输端口                     |
 | **面板后台** | Custom      | TCP      | `<你的面板端口>` | 例如 `20530`（建议选 10000–60000 之间的随机端口） |
 
 ---
@@ -110,7 +116,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.
 
 ---
 
-## 六、创建 VLESS + REALITY 节点与客户端用户
+## 六、配置 VLESS + REALITY 入站与客户端参数
 
 ### 1. 添加入站（Inbound）
 
@@ -149,8 +155,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.
    ```bash
    yay -S v2rayn-bin
    ```
-2. 打开 v2rayN，按 `Ctrl+V` 直接粘贴导出的 `vless://...` 链接，将其设为活动节点。
-3. 点击工具栏闪电图标测试真连接延迟，开启 **自动配置系统代理** 并将路由设为 **绕过大陆**。
+2. 打开 v2rayN，按 `Ctrl+V` 直接粘贴导出的 `vless://...` 链接，将其设为活动配置。
+3. 点击工具栏闪电图标测试链路连通性与延迟，按需开启本地分流规则（如本地与国内常见网段直连）。
 
 ### 方式 B：使用 Clash Verge Rev（Mihomo 内核）
 
@@ -201,6 +207,6 @@ rules:
 
 ## 八、上线后的安全收尾建议
 
-- **关闭后台公网端口**：日常不再频繁修改节点时，可回到 Lightsail 防火墙删除 `<你的面板端口>` 规则（仅保留 `443`、`80`、`22`），降低面板暴露在公网被扫描的风险。
+- **关闭后台公网端口**：日常不再频繁调整参数时，可回到 Lightsail 防火墙删除 `<你的面板端口>` 规则（仅保留 `443`、`80`、`22`），降低管理后台暴露在公网被扫描的风险。
 - **修改默认密码**：登录 3X-UI 后第一时间在面板设置中更换默认用户名与密码。
 - **验证出口 IP**：终端执行 `curl -x http://127.0.0.1:7897 https://ipinfo.io`（端口按所用客户端调整），确认出口为日本东京 IP 即可开始使用。
